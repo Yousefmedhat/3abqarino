@@ -17,6 +17,18 @@
     <p>مستعد تبدأ رحلتك في تعلم البرمجة؟</p>
     <form onsubmit="handleLogin(event)">
       <input type="text" id="loginNameInput" class="login-input" placeholder="اكتب اسمك الأول هنا..." required>
+      
+      <div class="gender-selector">
+        <div class="gender-option active" id="optBoy" onclick="selectGender('boy')">
+          <img src="Sherman.webp" alt="ولد">
+          <span>👦 ولد</span>
+        </div>
+        <div class="gender-option" id="optGirl" onclick="selectGender('girl')">
+          <img src="Sherman_girl.png" alt="بنت">
+          <span>👧 بنت</span>
+        </div>
+      </div>
+
       <button type="submit" class="login-btn">يلا نبدأ!</button>
     </form>
   </div>

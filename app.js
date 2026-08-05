@@ -3,11 +3,24 @@
   Login, Walkthrough Voice, Navigation, Quiz, Chat, IDE
 */
 
-const ELEVENLABS_API_KEY = "sk_410b7cdf5da6fdc54c7c03d4a1d9991b21bef0c941e72f4e";
+const ELEVENLABS_API_KEY = "sk_9256987a039badf11b386ef4520ada1ae8d1428f30a9da83";
 const VOICE_ID = "UR972wNGq3zluze0LoIp";
 
 let userName = "";
+let userGender = "boy";
 let currentAudio = null;
+
+function selectGender(gender) {
+  userGender = gender;
+  document.querySelectorAll('.gender-option').forEach(el => el.classList.remove('active'));
+  if (gender === 'girl') {
+    const opt = document.getElementById('optGirl');
+    if (opt) opt.classList.add('active');
+  } else {
+    const opt = document.getElementById('optBoy');
+    if (opt) opt.classList.add('active');
+  }
+}
 
 // ── Lesson Data (for switching content per course) ──
 const lessonData = [
@@ -41,11 +54,22 @@ function handleLogin(event) {
   if (input && input.value.trim() !== '') {
     userName = input.value.trim();
   } else {
-    userName = 'بطل البرمجة';
+    userName = userGender === 'girl' ? 'بطلة البرمجة' : 'بطل البرمجة';
   }
 
   // Update all user name displays across the app
   document.querySelectorAll('.user-name-display').forEach(el => el.textContent = userName);
+
+  // Update avatars and user titles based on gender
+  const avatarSrc = userGender === 'girl' ? 'Sherman_girl.png' : 'Sherman.webp';
+  const userLevelText = userGender === 'girl' ? '⭐ المستوى 5 — مبرمجة صاعدة' : '⭐ المستوى 5 — مبرمج صاعد';
+
+  document.querySelectorAll('.sidebar-user img, .profile-avatar img').forEach(img => {
+    img.src = avatarSrc;
+  });
+
+  const levelEl = document.querySelector('.sidebar-user-level');
+  if (levelEl) levelEl.textContent = userLevelText;
 
   // Hide login, show walkthrough
   document.getElementById('loginScreen').style.display = 'none';
@@ -60,7 +84,10 @@ async function startWalkthrough() {
   const waveBar = document.getElementById('wtWaveBar');
   const skipBtn = document.getElementById('wtSkipBtn');
 
-  const fullText = `أهلاً بيك يا ${userName}! أنا عبقرينو، مساعدك الذكي في البرمجة. هكون معاك طول الرحلة، هنتعلم سوا خطوة بخطوة. هعملك فيديوهات مخصوصة تشرحلك كل حاجة بطريقة ممتعة. وكمان تقدر تتكلم معايا لايف وتسألني أي سؤال مش فاهمه، وهشرحهولك فوراً. وهعملك كويزات وتمارين عشان نتأكد إنك فاهم كويس. وكمان هتابع مواعيدك وهفكرك بالمذاكرة. جاهز نبدأ المغامرة؟`;
+  const isGirl = userGender === 'girl';
+  const fullText = isGirl
+    ? `أهلاً بيكي يا ${userName}! أنا عبقرينو، مساعدك الذكي في البرمجة. هكون معاكِ طول الرحلة، هنتعلم سوا خطوة بخطوة. هعملك فيديوهات مخصوصة تشرحلك كل حاجة بطريقة ممتعة. وكمان تقدري تتكلمي معايا لايف وتسأليني أي سؤال مش فاهماه، وهشرحهولك فوراً. وهعملك كويزات وتمارين عشان نتأكد إنك فاهمة كويس. وكمان هتابع مواعيدك وهفكركِ بالمذاكرة. جاهزة نبدأ المغامرة؟`
+    : `أهلاً بيك يا ${userName}! أنا عبقرينو، مساعدك الذكي في البرمجة. هكون معاك طول الرحلة، هنتعلم سوا خطوة بخطوة. هعملك فيديوهات مخصوصة تشرحلك كل حاجة بطريقة ممتعة. وكمان تقدر تتكلم معايا لايف وتسألني أي سؤال مش فاهمه، وهشرحهولك فوراً. وهعملك كويزات وتمارين عشان نتأكد إنك فاهم كويس. وكمان هتابع مواعيدك وهفكرك بالمذاكرة. جاهز نبدأ المغامرة؟`;
 
   // Show loading state
   if (speechEl) speechEl.innerHTML = '<span style="color: var(--accent-blue);">عبقرينو بيجهز الكلام... ⏳</span>';
