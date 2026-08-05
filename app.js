@@ -46,16 +46,17 @@ async function triggerMascotGreeting(name) {
   const speechBubbleText = document.getElementById('speechText');
   const waveBar = document.getElementById('voiceWaveBar');
   const continueBtn = document.getElementById('continueToDashBtn');
-
+  
   if (continueBtn) continueBtn.style.display = 'none';
-
+  
   // Display loading state until ElevenLabs audio arrives
   if (speechBubbleText) {
     speechBubbleText.innerHTML = '<span style="color: var(--accent-cyan); font-weight: 600;">عبقرينو بيجهز الكلام... ⏳</span>';
   }
-
-  const fullText = `ازيَّكْ يا ${name}! عامل ايه يا بطل؟ أنا عبقْرينو، أنا هنا عشان أساعدك تتعلم البرمجة ونعمل ألعاب وفيديوهات جامدة جداً سوا! جاهز تبدأ المغامرة؟`;
-
+  
+  // Natural Egyptian conversational phrasing (like the videos)
+  const fullText = `أهلاً بيك يا ${name}! أنا عبقْرينو، صاحبك ومساعدك الذكي في البرمجة. هكون معاك خطوة بخطوة عشان نعمل ألعاب وفيديوهات جامدة جداً سوا. جاهز تبدأ المغامرة معايا؟`;
+  
   // Call ElevenLabs API
   try {
     const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}`, {
@@ -81,31 +82,31 @@ async function triggerMascotGreeting(name) {
 
     const audioBlob = await response.blob();
     const audioUrl = URL.createObjectURL(audioBlob);
-
+    
     if (currentAudio) {
       currentAudio.pause();
     }
-
+    
     currentAudio = new Audio(audioUrl);
-    // Make audio faster (1.2x playback speed)
-    currentAudio.playbackRate = 1.2;
-
+    // Standard normal speed (1.0x) to preserve the high quality voice depth from the videos
+    currentAudio.playbackRate = 1.0;
+    
     // Start audio & wave animation
     if (waveBar) waveBar.classList.add('speaking');
     currentAudio.play();
-
-    // Start text typing synchronized with faster playback rate
-    typeTextEffect(speechBubbleText, fullText, 32);
-
+    
+    // Synced typing effect matching standard natural speech speed
+    typeTextEffect(speechBubbleText, fullText, 45);
+    
     currentAudio.onended = () => {
       if (waveBar) waveBar.classList.remove('speaking');
       if (continueBtn) continueBtn.style.display = 'flex';
     };
-
+    
   } catch (err) {
     console.warn("Speech API fallback or error:", err);
     if (waveBar) waveBar.classList.add('speaking');
-    typeTextEffect(speechBubbleText, fullText, 40);
+    typeTextEffect(speechBubbleText, fullText, 45);
     setTimeout(() => {
       if (waveBar) waveBar.classList.remove('speaking');
       if (continueBtn) continueBtn.style.display = 'flex';
