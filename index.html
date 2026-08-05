@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عبقرينو (3abqarino) — المساعد الذكي لتعلم البرمجة للأطفال</title>
+  <meta name="description" content="منصة عبقرينو لتعلم البرمجة للأطفال بفيديوهات أنيميشن مخصصة ومحادثة صوتية مباشرة.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SCREEN 1: WELCOME & NAME INPUT                              -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="screenWelcome" class="screen active">
+    <div class="glass-card welcome-box">
+      <div class="brand-badge">✨ مرحباً بك في عبقرينو</div>
+      <h1 class="welcome-title">مستعد تبدأ رحلة البرمجة؟</h1>
+      <p class="welcome-subtitle">عبقرينو هو صديقك الذكي اللي هيعلمك البرمجة ويكون معاك خطوة بخطوة!</p>
+      
+      <form onsubmit="handleNameSubmit(event)">
+        <div class="input-group">
+          <label for="userNameInput" class="input-label">اكتب اسمك هنا يا بطل 👤</label>
+          <input type="text" id="userNameInput" class="name-input" placeholder="مثلاً: يوسف" required autofocus autocomplete="off">
+        </div>
+        <button type="submit" class="btn-primary">
+          ابدأ المغامرة الآن 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SCREEN 2: PERSONALIZED MASCOT GREETING (SHERMAN + SPEECH)   -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="screenGreeting" class="screen">
+    <div class="greeting-container">
+      
+      <!-- Mascot Avatar -->
+      <div class="mascot-wrapper">
+        <div class="mascot-glow"></div>
+        <img src="Sherman.webp" alt="عبقرينو" class="mascot-img">
+      </div>
+
+      <!-- Floating Speech Bubble -->
+      <div class="speech-bubble">
+        <div id="speechText" class="speech-text">
+          <!-- Text auto-types here -->
+        </div>
+
+        <!-- Audio Frequency Waveform -->
+        <div id="voiceWaveBar" class="voice-wave-bar">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+
+      <!-- Action Button to Dashboard -->
+      <button id="continueToDashBtn" class="btn-primary" onclick="goToDashboard()" style="display: none; max-width: 320px;">
+        انتقل للوحة التحكم ➔
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SCREEN 3: MAIN DASHBOARD & HUB                              -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div id="screenDashboard" class="screen">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="logo-group">
+        <div class="mini-mascot">
+          <img src="Sherman.webp" alt="عبقرينو">
+        </div>
+        <span class="logo-text">عبقرينو</span>
+      </div>
+
+      <div class="user-badge">
+        <span>👋 أهلاً بك يا</span>
+        <span class="display-user-name" style="font-weight: 900; color: #FFF;">بطل</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tabVideos">
+        🎓 كورس الفيديوهات
+      </button>
+      <button class="tab-btn" data-tab="tabLive">
+        🎙️ عبقرينو لايف
+      </button>
+      <button class="tab-btn" data-tab="tabQuizzes">
+        📝 الكويزات التكيفية
+      </button>
+      <button class="tab-btn" data-tab="tabSchedule">
+        ⏰ جدول المذاكرة والتنبيهات
+      </button>
+    </nav>
+
+
+    <!-- ── TAB VIEW 1: Video Course ── -->
+    <main id="tabVideos" class="tab-view active">
+      <div class="course-grid">
+        
+        <!-- Main Player -->
+        <div class="video-player-box">
+          <video id="mainCourseVideo" controls poster="Sherman.webp">
+            <source src="assets/videos/loops_demo.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <div class="video-info">
+            <h2 id="videoTitle" class="video-title">الـ Loops والـ For Loop في بايثون</h2>
+            <p id="videoDesc" class="video-desc">تعلم كيفية تكرار الكود بسهولة باستخدام الـ For Loop والـ While Loop مع أمثلة متحركة ورسومات توضيحية ممتازة.</p>
+          </div>
+        </div>
+
+        <!-- Playlist Sidebar -->
+        <div class="glass-card playlist-card">
+          <div class="playlist-header">
+            <span>دروس الكورس</span>
+            <span style="font-size: 0.85rem; color: var(--accent-cyan);">2 درس متوفر</span>
+          </div>
+
+          <div class="lesson-item active" onclick="playLesson('assets/videos/loops_demo.mp4', 'الـ Loops والـ For Loop في بايثون', 'تعلم كيفية تكرار الكود بسهولة باستخدام الـ For Loop والـ While Loop مع أمثلة متحركة ورسومات توضيحية ممتازة.', this)">
+            <div class="lesson-icon">▶</div>
+            <div class="lesson-details">
+              <div class="lesson-name">1. الـ Loops والـ For Loop</div>
+              <div class="lesson-dur">⏱️ 1:15 دقيقة</div>
+            </div>
+          </div>
+
+          <div class="lesson-item" onclick="playLesson('assets/videos/datatypes_demo.mp4', 'أنواع البيانات (Data Types) في بايثون', 'شرح مفصل لأنواع البيانات الأساسية: الأعداد الصحيحة، النصوص، الأعداد العشرية، والـ Boolean.', this)">
+            <div class="lesson-icon">▶</div>
+            <div class="lesson-details">
+              <div class="lesson-name">2. أنواع البيانات في بايثون</div>
+              <div class="lesson-dur">⏱️ 0:45 ثانية</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+
+    <!-- ── TAB VIEW 2: 3abqarino Live Mock ── -->
+    <main id="tabLive" class="tab-view">
+      <div class="live-workspace">
+        
+        <!-- Voice Assistant Interface -->
+        <div class="glass-card live-tutor-card">
+          <div class="brand-badge">🎙️ 3abqarino Live (المحادثة الصوتية المباشرة)</div>
+          <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">تحدث مع عبقرينو مباشرة بصوتك!</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">اسأل عبقرينو عن أي حاجة مش فاهمها وسيقوم بالشرح والتوضيح فوراً.</p>
+
+          <button class="mic-btn-large">
+            🎙️
+          </button>
+          <span style="font-size: 0.9rem; color: var(--accent-cyan); font-weight: 700;">اضغط للمحادثة الصوتية</span>
+
+          <div class="sample-prompts">
+            <span style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">أمثلة لأسئلة يمكنك سؤالها:</span>
+            <div class="prompt-chip">💡 "ازاي أعمل for loop تكرر 5 مرات؟"</div>
+            <div class="prompt-chip">💡 "يعني إيه Variable في بايثون بطريقة سهلة؟"</div>
+          </div>
+        </div>
+
+        <!-- Real-Time Synchronized Canvas Preview -->
+        <div class="canvas-preview-card">
+          <div class="canvas-header">
+            <span>🎨 الشاشة التفاعلية الحية (Canvas)</span>
+          </div>
+
+          <p style="font-size: 0.9rem; color: var(--text-muted);">الشاشة دي بتعرض الكود والأشكال التوضيحية أوتوماتيك أثناء كلام عبقرينو معك:</p>
+
+          <div class="code-mock-box">
+            <span style="color: #FF7B72;"># مثال توضيحي مباشر من عبقرينو</span><br>
+            <span style="color: #79C0FF;">count</span> = <span style="color: #A5D6FF;">1</span><br>
+            <span style="color: #FF7B72;">while</span> count &lt;= <span style="color: #A5D6FF;">3</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #D2A8FF;">print</span>(<span style="color: #79C0FF;">f"رقم: {count}"</span>)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;count += <span style="color: #A5D6FF;">1</span>
+          </div>
+
+          <div style="background: rgba(52, 211, 153, 0.1); border: 1px solid var(--accent-emerald); padding: 1rem; border-radius: 12px; font-size: 0.9rem; color: var(--accent-emerald);">
+            ✅ تم اختبار الكود أوتوماتيكياً: مخرج الكود طبع 1، 2، 3 بنجاح!
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+
+    <!-- ── TAB VIEW 3: Adaptive Quizzes ── -->
+    <main id="tabQuizzes" class="tab-view">
+      <div class="glass-card quiz-card">
+        
+        <div class="quiz-header">
+          <div>
+            <span class="quiz-tag">🎯 اختبار مخصص لـ <span class="display-user-name">بطل</span></span>
+            <h3 style="font-size: 1.4rem; font-weight: 800; margin-top: 0.5rem;">كويز الـ Loops والتكرار في بايثون</h3>
+          </div>
+          <div style="font-weight: 800; font-size: 1.2rem; color: var(--accent-amber);">
+            ⭐ 100 نقطة
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          السؤال 1: ما هو ناتج تنفيذ الكود التالي؟<br>
+          <code style="background: #090D16; padding: 0.3rem 0.8rem; border-radius: 8px; color: var(--accent-cyan); font-family: var(--font-english); font-size: 1.1rem; display: inline-block; margin-top: 0.8rem;">
+            for i in range(3): print(i)
+          </code>
+        </div>
+
+        <div class="options-group">
+          <button class="option-btn" data-correct="false">أ) 1 ، 2 ، 3</button>
+          <button class="option-btn" data-correct="true">ب) 0 ، 1 ، 2</button>
+          <button class="option-btn" data-correct="false">ج) 0 ، 1 ، 2 ، 3</button>
+        </div>
+
+        <div id="quizFeedback" style="font-size: 1.05rem; font-weight: 700; min-height: 40px;"></div>
+
+      </div>
+    </main>
+
+
+    <!-- ── TAB VIEW 4: Schedule & Reminders ── -->
+    <main id="tabSchedule" class="tab-view">
+      <div class="schedule-grid">
+        
+        <!-- Streak Card -->
+        <div>
+          <div class="streak-box">
+            <div class="fire-icon">🔥</div>
+            <div>
+              <div class="streak-count">5 أيام تتابع!</div>
+              <div class="streak-desc">عاش يا <span class="display-user-name">بطل</span>! استمر في المذاكرة يومياً للحصول على الشارة الذهبية.</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding: 1.5rem;">
+            <h4 style="font-weight: 800; font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent-cyan);">📅 جدول هذا الأسبوع</h4>
+            
+            <div style="display: flex; justify-content: space-between; text-align: center;">
+              <div style="background: rgba(56,189,248,0.2); padding: 0.8rem; border-radius: 12px; border: 1px solid var(--accent-cyan);">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">الأحد</div>
+                <div style="font-weight: 800; color: #FFF;">Variables</div>
+                <div style="color: var(--accent-emerald); font-size: 0.8rem;">✓ مكتمل</div>
+              </div>
+
+              <div style="background: rgba(56,189,248,0.2); padding: 0.8rem; border-radius: 12px; border: 1px solid var(--accent-cyan);">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">الإثنين</div>
+                <div style="font-weight: 800; color: #FFF;">Loops</div>
+                <div style="color: var(--accent-emerald); font-size: 0.8rem;">✓ مكتمل</div>
+              </div>
+
+              <div style="background: rgba(245,158,11,0.2); padding: 0.8rem; border-radius: 12px; border: 1px solid var(--accent-amber);">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">اليوم</div>
+                <div style="font-weight: 800; color: #FFF;">Functions</div>
+                <div style="color: var(--accent-amber); font-size: 0.8rem;">⏳ القادم</div>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.05); padding: 0.8rem; border-radius: 12px;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">الأربعاء</div>
+                <div style="font-weight: 800; color: var(--text-muted);">Project</div>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">مجدول</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reminders List -->
+        <div class="glass-card">
+          <h4 style="font-weight: 800; font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--accent-purple);">🔔 تنبيهات ومواعيد عبقرينو الذكية</h4>
+
+          <div class="reminder-item">
+            <div>
+              <div style="font-weight: 700; font-size: 1rem;">جلسة تكرار الـ Loops والأساسيات</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">تذكير من عبقرينو بمراجعة الـ Loops</div>
+            </div>
+            <div class="reminder-time">⏰ اليوم 6:00 م</div>
+          </div>
+
+          <div class="reminder-item">
+            <div>
+              <div style="font-weight: 700; font-size: 1rem;">الكويز الأسبوعي التفاعلي</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">اختبار قصير لمراجعة ما تم دراسته</div>
+            </div>
+            <div class="reminder-time">⏰ غداً 5:00 م</div>
+          </div>
+
+          <div style="margin-top: 1.5rem; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--accent-purple); padding: 1rem; border-radius: 14px; text-align: center; color: var(--accent-purple); font-weight: 700; font-size: 0.95rem;">
+            🤖 عبقرينو سيقوم بإرسال إشعار لك قبل الجلسة بـ 15 دقيقة!
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
