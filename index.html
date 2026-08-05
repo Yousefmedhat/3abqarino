@@ -3,307 +3,597 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>عبقرينو (3abqarino) — المساعد الذكي لتعلم البرمجة للأطفال</title>
-  <meta name="description" content="منصة عبقرينو لتعلم البرمجة للأطفال بفيديوهات أنيميشن مخصصة ومحادثة صوتية مباشرة.">
+  <title>عبقرينو — منصة تعلم البرمجة للأطفال</title>
+  <meta name="description" content="عبقرينو هو مساعدك الذكي لتعلم البرمجة بالعربي. فيديوهات، تمارين تفاعلية، وذكاء اصطناعي يتكلم معاك.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <!-- SCREEN 1: WELCOME & NAME INPUT                              -->
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <div id="screenWelcome" class="screen active">
-    <div class="glass-card welcome-box">
-      <div class="brand-badge">✨ مرحباً بك في عبقرينو</div>
-      <h1 class="welcome-title">مستعد تبدأ رحلة البرمجة؟</h1>
-      <p class="welcome-subtitle">عبقرينو هو صديقك الذكي اللي هيعلمك البرمجة ويكون معاك خطوة بخطوة!</p>
-      
-      <form onsubmit="handleNameSubmit(event)">
-        <div class="input-group">
-          <label for="userNameInput" class="input-label">اكتب اسمك هنا يا بطل 👤</label>
-          <input type="text" id="userNameInput" class="name-input" placeholder="مثلاً: يوسف" required autofocus autocomplete="off">
-        </div>
-        <button type="submit" class="btn-primary">
-          ابدأ المغامرة الآن 🚀
-        </button>
-      </form>
-    </div>
+<!-- ══════════ LOGIN SCREEN ══════════ -->
+<div id="loginScreen" class="full-screen-modal">
+  <div class="login-box">
+    <img src="Sherman.webp" alt="عبقرينو">
+    <h1>أهلاً بيك في عالم عبقرينو! 🚀</h1>
+    <p>مستعد تبدأ رحلتك في تعلم البرمجة؟</p>
+    <form onsubmit="handleLogin(event)">
+      <input type="text" id="loginNameInput" class="login-input" placeholder="اكتب اسمك الأول هنا..." required>
+      <button type="submit" class="login-btn">يلا نبدأ!</button>
+    </form>
   </div>
+</div>
 
-
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <!-- SCREEN 2: PERSONALIZED MASCOT GREETING (SHERMAN + SPEECH)   -->
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <div id="screenGreeting" class="screen">
-    <div class="greeting-container">
-      
-      <!-- Mascot Avatar -->
-      <div class="mascot-wrapper">
-        <div class="mascot-glow"></div>
-        <img src="Sherman.webp" alt="عبقرينو" class="mascot-img">
-      </div>
-
-      <!-- Floating Speech Bubble -->
-      <div class="speech-bubble">
-        <div id="speechText" class="speech-text">
-          <!-- Text auto-types here -->
-        </div>
-
-        <!-- Audio Frequency Waveform -->
-        <div id="voiceWaveBar" class="voice-wave-bar">
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-        </div>
-      </div>
-
-      <!-- Action Button to Dashboard -->
-      <button id="continueToDashBtn" class="btn-primary" onclick="goToDashboard()" style="display: none; max-width: 320px;">
-        انتقل للوحة التحكم ➔
-      </button>
-
+<!-- ══════════ WALKTHROUGH SCREEN ══════════ -->
+<div id="walkthroughScreen" class="full-screen-modal" style="display: none;">
+  <div class="walkthrough-box">
+    <div class="wt-avatar">
+      <div class="wt-wave-bar" id="wtWaveBar"></div>
+      <img src="Sherman.webp" alt="عبقرينو يتحدث">
     </div>
+    <div class="wt-speech-bubble">
+      <div id="wtSpeechText" class="wt-speech-text"></div>
+    </div>
+    <button id="wtSkipBtn" class="btn btn-ghost" style="display: none; margin: 0 auto;" onclick="enterApp()">تخطي ⏩</button>
   </div>
+</div>
 
+<div class="app-shell" id="appShellMain">
 
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <!-- SCREEN 3: MAIN DASHBOARD & HUB                              -->
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <div id="screenDashboard" class="screen">
-    
-    <!-- Top Header -->
-    <header class="app-header">
-      <div class="logo-group">
-        <div class="mini-mascot">
-          <img src="Sherman.webp" alt="عبقرينو">
-        </div>
-        <span class="logo-text">عبقرينو</span>
-      </div>
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="Sherman.webp" alt="عبقرينو">
+      <span>عبقرينو</span>
+    </div>
 
-      <div class="user-badge">
-        <span>👋 أهلاً بك يا</span>
-        <span class="display-user-name" style="font-weight: 900; color: #FFF;">بطل</span>
-      </div>
-    </header>
-
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="tabVideos">
-        🎓 كورس الفيديوهات
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="pageDashboard">
+        <span class="nav-icon">🏠</span> الرئيسية
       </button>
-      <button class="tab-btn" data-tab="tabLive">
-        🎙️ عبقرينو لايف
+      <button class="nav-item" data-page="pageCourses">
+        <span class="nav-icon">📚</span> الكورسات
       </button>
-      <button class="tab-btn" data-tab="tabQuizzes">
-        📝 الكويزات التكيفية
+      <button class="nav-item" data-page="pageLesson">
+        <span class="nav-icon">▶️</span> الدرس
       </button>
-      <button class="tab-btn" data-tab="tabSchedule">
-        ⏰ جدول المذاكرة والتنبيهات
+      <button class="nav-item" data-page="pagePractice">
+        <span class="nav-icon">📝</span> التمارين
+      </button>
+      <button class="nav-item" data-page="pageTutor">
+        <span class="nav-icon">🤖</span> عبقرينو لايف
+      </button>
+      <button class="nav-item" data-page="pageProfile">
+        <span class="nav-icon">👤</span> الملف الشخصي
       </button>
     </nav>
 
-
-    <!-- ── TAB VIEW 1: Video Course ── -->
-    <main id="tabVideos" class="tab-view active">
-      <div class="course-grid">
-        
-        <!-- Main Player -->
-        <div class="video-player-box">
-          <video id="mainCourseVideo" controls poster="Sherman.webp">
-            <source src="assets/videos/loops_demo.mp4" type="video/mp4">
-            متصفحك لا يدعم تشغيل الفيديو.
-          </video>
-          <div class="video-info">
-            <h2 id="videoTitle" class="video-title">الـ Loops والـ For Loop في بايثون</h2>
-            <p id="videoDesc" class="video-desc">تعلم كيفية تكرار الكود بسهولة باستخدام الـ For Loop والـ While Loop مع أمثلة متحركة ورسومات توضيحية ممتازة.</p>
-          </div>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="navigateTo('pageProfile')">
+        <img src="Sherman.webp" alt="يوسف">
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name user-name-display">يوسف</span>
+          <span class="sidebar-user-level">⭐ المستوى 5 — مبرمج صاعد</span>
         </div>
-
-        <!-- Playlist Sidebar -->
-        <div class="glass-card playlist-card">
-          <div class="playlist-header">
-            <span>دروس الكورس</span>
-            <span style="font-size: 0.85rem; color: var(--accent-cyan);">2 درس متوفر</span>
-          </div>
-
-          <div class="lesson-item active" onclick="playLesson('assets/videos/loops_demo.mp4', 'الـ Loops والـ For Loop في بايثون', 'تعلم كيفية تكرار الكود بسهولة باستخدام الـ For Loop والـ While Loop مع أمثلة متحركة ورسومات توضيحية ممتازة.', this)">
-            <div class="lesson-icon">▶</div>
-            <div class="lesson-details">
-              <div class="lesson-name">1. الـ Loops والـ For Loop</div>
-              <div class="lesson-dur">⏱️ 1:15 دقيقة</div>
-            </div>
-          </div>
-
-          <div class="lesson-item" onclick="playLesson('assets/videos/datatypes_demo.mp4', 'أنواع البيانات (Data Types) في بايثون', 'شرح مفصل لأنواع البيانات الأساسية: الأعداد الصحيحة، النصوص، الأعداد العشرية، والـ Boolean.', this)">
-            <div class="lesson-icon">▶</div>
-            <div class="lesson-details">
-              <div class="lesson-name">2. أنواع البيانات في بايثون</div>
-              <div class="lesson-dur">⏱️ 0:45 ثانية</div>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </main>
+    </div>
+  </aside>
 
+  <!-- ══════════ MAIN CONTENT ══════════ -->
+  <div class="main-content">
 
-    <!-- ── TAB VIEW 2: 3abqarino Live Mock ── -->
-    <main id="tabLive" class="tab-view">
-      <div class="live-workspace">
-        
-        <!-- Voice Assistant Interface -->
-        <div class="glass-card live-tutor-card">
-          <div class="brand-badge">🎙️ 3abqarino Live (المحادثة الصوتية المباشرة)</div>
-          <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">تحدث مع عبقرينو مباشرة بصوتك!</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem;">اسأل عبقرينو عن أي حاجة مش فاهمها وسيقوم بالشرح والتوضيح فوراً.</p>
-
-          <button class="mic-btn-large">
-            🎙️
-          </button>
-          <span style="font-size: 0.9rem; color: var(--accent-cyan); font-weight: 700;">اضغط للمحادثة الصوتية</span>
-
-          <div class="sample-prompts">
-            <span style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">أمثلة لأسئلة يمكنك سؤالها:</span>
-            <div class="prompt-chip">💡 "ازاي أعمل for loop تكرر 5 مرات؟"</div>
-            <div class="prompt-chip">💡 "يعني إيه Variable في بايثون بطريقة سهلة؟"</div>
-          </div>
-        </div>
-
-        <!-- Real-Time Synchronized Canvas Preview -->
-        <div class="canvas-preview-card">
-          <div class="canvas-header">
-            <span>🎨 الشاشة التفاعلية الحية (Canvas)</span>
-          </div>
-
-          <p style="font-size: 0.9rem; color: var(--text-muted);">الشاشة دي بتعرض الكود والأشكال التوضيحية أوتوماتيك أثناء كلام عبقرينو معك:</p>
-
-          <div class="code-mock-box">
-            <span style="color: #FF7B72;"># مثال توضيحي مباشر من عبقرينو</span><br>
-            <span style="color: #79C0FF;">count</span> = <span style="color: #A5D6FF;">1</span><br>
-            <span style="color: #FF7B72;">while</span> count &lt;= <span style="color: #A5D6FF;">3</span>:<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #D2A8FF;">print</span>(<span style="color: #79C0FF;">f"رقم: {count}"</span>)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;count += <span style="color: #A5D6FF;">1</span>
-          </div>
-
-          <div style="background: rgba(52, 211, 153, 0.1); border: 1px solid var(--accent-emerald); padding: 1rem; border-radius: 12px; font-size: 0.9rem; color: var(--accent-emerald);">
-            ✅ تم اختبار الكود أوتوماتيكياً: مخرج الكود طبع 1، 2، 3 بنجاح!
-          </div>
-        </div>
-
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-right">
+        <span id="breadcrumb" class="topbar-breadcrumb">الرئيسية / <span class="bc-active">الرئيسية</span></span>
       </div>
-    </main>
-
-
-    <!-- ── TAB VIEW 3: Adaptive Quizzes ── -->
-    <main id="tabQuizzes" class="tab-view">
-      <div class="glass-card quiz-card">
-        
-        <div class="quiz-header">
-          <div>
-            <span class="quiz-tag">🎯 اختبار مخصص لـ <span class="display-user-name">بطل</span></span>
-            <h3 style="font-size: 1.4rem; font-weight: 800; margin-top: 0.5rem;">كويز الـ Loops والتكرار في بايثون</h3>
-          </div>
-          <div style="font-weight: 800; font-size: 1.2rem; color: var(--accent-amber);">
-            ⭐ 100 نقطة
-          </div>
-        </div>
-
-        <div class="quiz-question">
-          السؤال 1: ما هو ناتج تنفيذ الكود التالي؟<br>
-          <code style="background: #090D16; padding: 0.3rem 0.8rem; border-radius: 8px; color: var(--accent-cyan); font-family: var(--font-english); font-size: 1.1rem; display: inline-block; margin-top: 0.8rem;">
-            for i in range(3): print(i)
-          </code>
-        </div>
-
-        <div class="options-group">
-          <button class="option-btn" data-correct="false">أ) 1 ، 2 ، 3</button>
-          <button class="option-btn" data-correct="true">ب) 0 ، 1 ، 2</button>
-          <button class="option-btn" data-correct="false">ج) 0 ، 1 ، 2 ، 3</button>
-        </div>
-
-        <div id="quizFeedback" style="font-size: 1.05rem; font-weight: 700; min-height: 40px;"></div>
-
+      <div class="topbar-left">
+        <div class="stat-chip"><span class="chip-icon">🔥</span> 5 أيام</div>
+        <div class="stat-chip"><span class="chip-icon">⭐</span> 1,250 XP</div>
+        <button class="notif-btn">🔔</button>
       </div>
-    </main>
+    </header>
 
+    <!-- ═══════════════════════════════════ -->
+    <!-- PAGE 1: DASHBOARD                   -->
+    <!-- ═══════════════════════════════════ -->
+    <div id="pageDashboard" class="page active">
 
-    <!-- ── TAB VIEW 4: Schedule & Reminders ── -->
-    <main id="tabSchedule" class="tab-view">
-      <div class="schedule-grid">
-        
-        <!-- Streak Card -->
-        <div>
-          <div class="streak-box">
-            <div class="fire-icon">🔥</div>
-            <div>
-              <div class="streak-count">5 أيام تتابع!</div>
-              <div class="streak-desc">عاش يا <span class="display-user-name">بطل</span>! استمر في المذاكرة يومياً للحصول على الشارة الذهبية.</div>
+      <!-- Hero Continue Learning -->
+      <div class="hero-continue">
+        <div class="hero-text">
+          <h2>أهلاً يا <span class="user-name-display">يوسف</span>! 👋</h2>
+          <p>كمّل من حيث وقفت — الـ Loops والتكرار في بايثون</p>
+          <div class="progress-bar" style="max-width: 300px;">
+            <div class="progress-fill" style="width: 40%;"></div>
+          </div>
+          <button class="btn btn-blue" onclick="openLesson(0)">كمّل الدرس ◀</button>
+        </div>
+        <div class="hero-mascot">
+          <img src="Sherman.webp" alt="عبقرينو">
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" style="color: var(--accent-amber);">5</div>
+          <div class="stat-label">أيام Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" style="color: var(--accent-blue);">1,250</div>
+          <div class="stat-label">نقاط XP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value" style="color: var(--accent-green);">3</div>
+          <div class="stat-label">كورسات مكتملة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" style="color: var(--accent-purple);">12</div>
+          <div class="stat-label">تمرين محلول</div>
+        </div>
+      </div>
+
+      <!-- Activity + Recommended -->
+      <div class="section-grid-2">
+
+        <!-- Weekly Activity -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📊 النشاط الأسبوعي</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">آخر 8 أسابيع</span>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+
+        <!-- Recommended -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🎯 مقترح ليك</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--content-bg); border-radius: var(--radius-md); cursor: pointer;" onclick="openLesson(0)">
+              <span style="font-size: 1.5rem;">🔁</span>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem;">الـ Loops والتكرار</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">5 دروس • مبتدئ</div>
+              </div>
             </div>
-          </div>
-
-          <div class="glass-card" style="padding: 1.5rem;">
-            <h4 style="font-weight: 800; font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent-cyan);">📅 جدول هذا الأسبوع</h4>
-            
-            <div style="display: flex; justify-content: space-between; text-align: center;">
-              <div style="background: rgba(56,189,248,0.2); padding: 0.8rem; border-radius: 12px; border: 1px solid var(--accent-cyan);">
-                <div style="font-size: 0.8rem; color: var(--text-muted);">الأحد</div>
-                <div style="font-weight: 800; color: #FFF;">Variables</div>
-                <div style="color: var(--accent-emerald); font-size: 0.8rem;">✓ مكتمل</div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--content-bg); border-radius: var(--radius-md); cursor: pointer;" onclick="openLesson(2)">
+              <span style="font-size: 1.5rem;">⚡</span>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem;">الدوال Functions</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">4 دروس • متوسط</div>
               </div>
-
-              <div style="background: rgba(56,189,248,0.2); padding: 0.8rem; border-radius: 12px; border: 1px solid var(--accent-cyan);">
-                <div style="font-size: 0.8rem; color: var(--text-muted);">الإثنين</div>
-                <div style="font-weight: 800; color: #FFF;">Loops</div>
-                <div style="color: var(--accent-emerald); font-size: 0.8rem;">✓ مكتمل</div>
-              </div>
-
-              <div style="background: rgba(245,158,11,0.2); padding: 0.8rem; border-radius: 12px; border: 1px solid var(--accent-amber);">
-                <div style="font-size: 0.8rem; color: var(--text-muted);">اليوم</div>
-                <div style="font-weight: 800; color: #FFF;">Functions</div>
-                <div style="color: var(--accent-amber); font-size: 0.8rem;">⏳ القادم</div>
-              </div>
-
-              <div style="background: rgba(255,255,255,0.05); padding: 0.8rem; border-radius: 12px;">
-                <div style="font-size: 0.8rem; color: var(--text-muted);">الأربعاء</div>
-                <div style="font-weight: 800; color: var(--text-muted);">Project</div>
-                <div style="color: var(--text-muted); font-size: 0.8rem;">مجدول</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--content-bg); border-radius: var(--radius-md); cursor: pointer;" onclick="openLesson(1)">
+              <span style="font-size: 1.5rem;">📦</span>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem;">أنواع البيانات Data Types</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">3 دروس • مبتدئ</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Reminders List -->
-        <div class="glass-card">
-          <h4 style="font-weight: 800; font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--accent-purple);">🔔 تنبيهات ومواعيد عبقرينو الذكية</h4>
+      </div>
+    </div>
 
-          <div class="reminder-item">
-            <div>
-              <div style="font-weight: 700; font-size: 1rem;">جلسة تكرار الـ Loops والأساسيات</div>
-              <div style="font-size: 0.85rem; color: var(--text-muted);">تذكير من عبقرينو بمراجعة الـ Loops</div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- PAGE 2: COURSE CATALOG              -->
+    <!-- ═══════════════════════════════════ -->
+    <div id="pageCourses" class="page">
+      <h1 class="page-title">📚 الكورسات المتاحة</h1>
+      <p class="page-subtitle">اختار الكورس اللي عايز تتعلمه وابدأ مباشرة!</p>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active">الكل</button>
+        <button class="filter-tab">مبتدئ</button>
+        <button class="filter-tab">متوسط</button>
+        <button class="filter-tab">متقدم</button>
+      </div>
+
+      <div class="courses-grid">
+
+        <div class="course-card" onclick="openLesson(0)">
+          <div class="course-card-banner" style="background: linear-gradient(135deg, #1E3A5F, #0F172A);">🔁</div>
+          <div class="course-card-body">
+            <h3>الـ Loops والتكرار في بايثون</h3>
+            <p>تعلم إزاي تكرر الكود بإستخدام for loop و while loop مع أمثلة عملية.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 40%;"></div></div>
+            <div class="course-meta">
+              <span class="difficulty-badge diff-beginner">مبتدئ</span>
+              <span>5 دروس</span>
+              <span>⏱️ 25 دقيقة</span>
             </div>
-            <div class="reminder-time">⏰ اليوم 6:00 م</div>
           </div>
+        </div>
 
-          <div class="reminder-item">
-            <div>
-              <div style="font-weight: 700; font-size: 1rem;">الكويز الأسبوعي التفاعلي</div>
-              <div style="font-size: 0.85rem; color: var(--text-muted);">اختبار قصير لمراجعة ما تم دراسته</div>
+        <div class="course-card" onclick="openLesson(1)">
+          <div class="course-card-banner" style="background: linear-gradient(135deg, #3B1F5E, #1A0F2E);">📦</div>
+          <div class="course-card-body">
+            <h3>أنواع البيانات Data Types</h3>
+            <p>الأرقام والنصوص والـ Boolean — كل الأنواع الأساسية اللي محتاج تعرفها.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+            <div class="course-meta">
+              <span class="difficulty-badge diff-beginner">مبتدئ</span>
+              <span>3 دروس</span>
+              <span>⏱️ 15 دقيقة</span>
             </div>
-            <div class="reminder-time">⏰ غداً 5:00 م</div>
           </div>
+        </div>
 
-          <div style="margin-top: 1.5rem; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--accent-purple); padding: 1rem; border-radius: 14px; text-align: center; color: var(--accent-purple); font-weight: 700; font-size: 0.95rem;">
-            🤖 عبقرينو سيقوم بإرسال إشعار لك قبل الجلسة بـ 15 دقيقة!
+        <div class="course-card" onclick="openLesson(2)">
+          <div class="course-card-banner" style="background: linear-gradient(135deg, #1E293B, #111827);">⚡</div>
+          <div class="course-card-body">
+            <h3>الدوال Functions في بايثون</h3>
+            <p>إزاي تكتب دوال بتاخد مدخلات وبترجع نتيجة — وتنظم الكود بتاعك.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+            <div class="course-meta">
+              <span class="difficulty-badge diff-intermediate">متوسط</span>
+              <span>4 دروس</span>
+              <span>⏱️ 30 دقيقة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-card-banner" style="background: linear-gradient(135deg, #3F1A1A, #1A0F0F);">🧩</div>
+          <div class="course-card-body">
+            <h3>الشروط If/Else</h3>
+            <p>خلّي البرنامج بتاعك ياخد قرارات — لو الشرط ده حصل اعمل كذا، لو لأ اعمل كذا.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+            <div class="course-meta">
+              <span class="difficulty-badge diff-beginner">مبتدئ</span>
+              <span>4 دروس</span>
+              <span>⏱️ 20 دقيقة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-card-banner" style="background: linear-gradient(135deg, #1A3B2A, #0F1A14);">🗂️</div>
+          <div class="course-card-body">
+            <h3>القوائم Lists والقواميس Dictionaries</h3>
+            <p>إزاي تخزن بيانات كتير في مكان واحد وتتعامل معاها بسهولة.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+            <div class="course-meta">
+              <span class="difficulty-badge diff-advanced">متقدم</span>
+              <span>6 دروس</span>
+              <span>⏱️ 40 دقيقة</span>
+            </div>
           </div>
         </div>
 
       </div>
-    </main>
+    </div>
 
-  </div>
 
-  <script src="app.js"></script>
+    <!-- ═══════════════════════════════════ -->
+    <!-- PAGE 3: LESSON VIEW (SPLIT SCREEN)  -->
+    <!-- ═══════════════════════════════════ -->
+    <div id="pageLesson" class="page">
+      <div class="lesson-layout">
+
+        <!-- Left: Lesson Content -->
+        <div class="lesson-panel lesson-left">
+          <div class="lesson-progress-bar">
+            <span>الدرس 2 من 5</span>
+            <div class="progress-bar" style="flex: 1;">
+              <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+          </div>
+
+          <div class="lesson-tabs">
+            <button class="lesson-tab active" data-target="lessonVideo">🎬 فيديو</button>
+            <button class="lesson-tab" data-target="lessonText">📖 شرح</button>
+            <button class="lesson-tab" data-target="lessonExercise">✏️ تمرين</button>
+          </div>
+
+          <!-- Video Tab -->
+          <div id="lessonVideoTab" class="lesson-tab-content lesson-content">
+            <h2 id="lessonTitle">الـ For Loop — التكرار على مجموعة بيانات</h2>
+            <video id="lessonVideo" controls style="width: 100%; border-radius: var(--radius-md); margin-bottom: 16px;">
+              <source src="assets/videos/loops_demo.mp4" type="video/mp4">
+            </video>
+            <p>في الدرس ده، هنتعلم مع بعض إزاي نستخدم البرمجة عشان نحل المشاكل ونسهل على نفسنا الشغل.</p>
+          </div>
+
+          <!-- Text Tab -->
+          <div id="lessonText" class="lesson-tab-content lesson-content" style="display: none;">
+            <h2>الشرح المكتوب</h2>
+            <p>راجع الفيديو اللي فات عشان تفهم الأساسيات، وبعدين جرّب تطبق الكود بنفسك.</p>
+            <p>لو عندك أي سؤال، متنساش تسأل عبقرينو في الشات!</p>
+          </div>
+
+          <!-- Exercise Tab -->
+          <div id="lessonExercise" class="lesson-tab-content lesson-content" style="display: none;">
+            <h2>✏️ تمرين: جرب بنفسك!</h2>
+            <p>اكتب الكود في المحرر اللي على اليسار واضغط "شغّل الكود" عشان تشوف النتيجة.</p>
+            <p style="color: var(--accent-amber); font-weight: 700;">💡 تلميح: لو الكود مطلعش النتيجة المظبوطة، راجع الشرح تاني.</p>
+          </div>
+        </div>
+
+        <!-- Right: IDE Panel -->
+        <div class="lesson-panel lesson-right">
+          <div class="ide-header">
+            <div class="ide-filename">
+              <span class="dot">●</span> main.py
+            </div>
+            <button class="run-btn" id="runCodeBtn">▶ شغّل الكود</button>
+          </div>
+          <div class="ide-editor" id="ideEditor"><span class="cm"># اكتب كود بايثون هنا ✏️</span>
+
+colors = [<span class="str">'Red'</span>, <span class="str">'Green'</span>, <span class="str">'Blue'</span>]
+
+<span class="kw">for</span> color <span class="kw">in</span> colors:
+    <span class="fn">print</span>(color)</div>
+          <div class="ide-output-bar">▸ OUTPUT</div>
+          <div class="ide-output" id="ideOutput"><span style="color: var(--text-muted);">اضغط "شغّل الكود" لرؤية النتيجة...</span></div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- PAGE 4: PRACTICE / QUIZ             -->
+    <!-- ═══════════════════════════════════ -->
+    <div id="pagePractice" class="page">
+      <div class="quiz-container" id="quizContainer">
+        <h1 class="page-title">📝 كويز الـ Loops والتكرار</h1>
+        <p class="page-subtitle">اختبر نفسك — خلي عبقرينو يشوف مستواك!</p>
+
+        <div class="quiz-progress">
+          <span id="quizProgressText" class="quiz-progress-text">سؤال 1 من 3</span>
+          <div class="progress-bar" style="flex: 1;">
+            <div class="progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="quiz-question-card">
+          <div class="quiz-question-text" id="quizQuestionText"></div>
+          <div class="quiz-code-block" id="quizCodeBlock" style="display: none;"></div>
+        </div>
+
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-explanation" id="quizExplanation"></div>
+
+        <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">السؤال التالي ←</button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- PAGE 5: AI TUTOR CHAT               -->
+    <!-- ═══════════════════════════════════ -->
+    <div id="pageTutor" class="page">
+      <h1 class="page-title">🤖 عبقرينو لايف</h1>
+      <p class="page-subtitle">اسأل عبقرينو أي سؤال عن البرمجة وهيجاوبك فوراً!</p>
+
+      <div class="tutor-layout">
+
+        <!-- Chat Panel -->
+        <div class="chat-panel">
+          <div class="chat-header">
+            <img src="Sherman.webp" alt="عبقرينو">
+            <div class="chat-header-info">
+              <h4>عبقرينو</h4>
+              <span>● متصل الآن</span>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <!-- Pre-filled conversation -->
+            <div class="chat-msg bot">
+              <img src="Sherman.webp" class="chat-msg-avatar" alt="عبقرينو">
+              <div class="chat-bubble">أهلاً يا <span class="user-name-display">يوسف</span>! أنا عبقرينو 🤖 مساعدك الذكي في البرمجة. اسألني أي سؤال وأنا هجاوبك!</div>
+            </div>
+            <div class="chat-msg user">
+              <div class="chat-msg-avatar user-avatar">أنا</div>
+              <div class="chat-bubble">ممكن تشرحلي الـ for loop ببساطة؟</div>
+            </div>
+            <div class="chat-msg bot">
+              <img src="Sherman.webp" class="chat-msg-avatar" alt="عبقرينو">
+              <div class="chat-bubble">
+                طبعاً يا بطل! الـ <span class="code-inline">for loop</span> ببساطة بتقول لبايثون: "خد كل حاجة في المجموعة دي واعمل عليها الأمر ده."
+
+                <div class="chat-code-block">colors = ['Red', 'Green', 'Blue']
+
+for color in colors:
+    print(color)</div>
+
+                كده بايثون هياخد كل لون لوحده ويطبعه — أول مرة Red، بعدين Green، بعدين Blue. سهلة صح؟ 😄
+              </div>
+            </div>
+          </div>
+
+          <div class="suggestion-chips">
+            <button class="suggestion-chip">اشرحلي while loop</button>
+            <button class="suggestion-chip">عايز مثال على Functions</button>
+            <button class="suggestion-chip">إيه هي الـ Variables؟</button>
+          </div>
+
+          <div class="chat-input-bar">
+            <input type="text" class="chat-input" id="chatInput" placeholder="اكتب سؤالك هنا...">
+            <button class="chat-send-btn" id="chatSendBtn">➤</button>
+          </div>
+        </div>
+
+        <!-- Canvas Side Panel -->
+        <div class="canvas-panel">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" style="color: var(--accent-purple);">🎨 الشاشة التفاعلية</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">عبقرينو بيعرضلك أمثلة مرئية أثناء الشرح:</p>
+
+            <div class="quiz-code-block"><span class="cm"># المثال الحالي</span>
+<span class="var">count</span> = <span class="num">1</span>
+<span class="kw">while</span> <span class="var">count</span> &lt;= <span class="num">3</span>:
+    <span class="fn">print</span>(<span class="str">f"رقم: {count}"</span>)
+    <span class="var">count</span> += <span class="num">1</span></div>
+
+            <div style="background: var(--accent-green-dim); border: 1px solid rgba(16,185,129,0.3); padding: 12px; border-radius: var(--radius-md); font-size: 0.85rem; color: var(--accent-green); font-weight: 700;">
+              ✅ المخرج: رقم: 1 → رقم: 2 → رقم: 3
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">💡 نصيحة عبقرينو</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;">
+              خلي بالك! لو نسيت تزود العداد جوه الـ <span style="color: var(--accent-rose); font-weight: 800;">while loop</span>، هتدخل في <strong>Infinite Loop</strong> والبرنامج مش هيوقف! 🔄
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- PAGE 6: PROFILE                     -->
+    <!-- ═══════════════════════════════════ -->
+    <div id="pageProfile" class="page">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <img src="Sherman.webp" alt="يوسف">
+        </div>
+        <div class="profile-info">
+          <h2 class="user-name-display">يوسف</h2>
+          <p>⭐ المستوى 5 — مبرمج صاعد</p>
+          <p style="font-size: 0.82rem; color: var(--text-muted);">عضو من أغسطس 2026</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" style="margin-bottom: 28px;">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" style="color: var(--accent-blue);">1,250</div>
+          <div class="stat-label">إجمالي XP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value" style="color: var(--accent-green);">3</div>
+          <div class="stat-label">كورسات مكتملة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" style="color: var(--accent-amber);">12</div>
+          <div class="stat-label">أعلى Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" style="color: var(--accent-purple);">8</div>
+          <div class="stat-label">كويزات ناجحة</div>
+        </div>
+      </div>
+
+      <div class="section-grid-2">
+
+        <!-- Badges -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🏆 الشارات والإنجازات</span>
+          </div>
+          <div class="badge-grid">
+            <div class="badge-item">
+              <div class="badge-icon">🥇</div>
+              <div class="badge-name">أول كود</div>
+              <div class="badge-desc">كتبت أول سطر كود</div>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🔥</div>
+              <div class="badge-name">5 أيام Streak</div>
+              <div class="badge-desc">5 أيام مذاكرة متواصلة</div>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🎯</div>
+              <div class="badge-name">10 تمارين</div>
+              <div class="badge-desc">حللت 10 تمارين صح</div>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🎬</div>
+              <div class="badge-name">مشاهد نشيط</div>
+              <div class="badge-desc">شاهدت 5 فيديوهات</div>
+            </div>
+            <div class="badge-item">
+              <div class="badge-icon">🧩</div>
+              <div class="badge-name">حل كويز كامل</div>
+              <div class="badge-desc">أول كويز بدرجة 100%</div>
+            </div>
+            <div class="badge-item" style="opacity: 0.4;">
+              <div class="badge-icon">🔒</div>
+              <div class="badge-name">خبير Loops</div>
+              <div class="badge-desc">أكمل كورس الـ Loops</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Path -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🗺️ مسار التعلم</span>
+          </div>
+          <div class="learning-path">
+            <div class="path-node">
+              <div class="path-circle done">✓</div>
+              <span class="path-label">المتغيرات</span>
+            </div>
+            <div class="path-connector done"></div>
+            <div class="path-node">
+              <div class="path-circle done">✓</div>
+              <span class="path-label">أنواع البيانات</span>
+            </div>
+            <div class="path-connector done"></div>
+            <div class="path-node">
+              <div class="path-circle done">✓</div>
+              <span class="path-label">الشروط</span>
+            </div>
+            <div class="path-connector"></div>
+            <div class="path-node">
+              <div class="path-circle current">4</div>
+              <span class="path-label">الـ Loops</span>
+            </div>
+            <div class="path-connector"></div>
+            <div class="path-node">
+              <div class="path-circle">5</div>
+              <span class="path-label">Functions</span>
+            </div>
+            <div class="path-connector"></div>
+            <div class="path-node">
+              <div class="path-circle">6</div>
+              <span class="path-label">Lists</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script>
+  // Generate heatmap
+  const heatmap = document.getElementById('heatmapGrid');
+  if (heatmap) {
+    const levels = ['', 'l1', 'l2', 'l3', 'l4'];
+    for (let i = 0; i < 56; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'heat-cell ' + levels[Math.floor(Math.random() * 5)];
+      heatmap.appendChild(cell);
+    }
+  }
+</script>
+<script src="app.js"></script>
 </body>
 </html>
