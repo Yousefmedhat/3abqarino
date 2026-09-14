@@ -3,7 +3,7 @@
   Login, Walkthrough Voice, Navigation, Quiz, Chat, IDE
 */
 
-const ELEVENLABS_API_KEY = "sk_9256987a039badf11b386ef4520ada1ae8d1428f30a9da83";
+const ELEVENLABS_API_KEY = "sk_3f66a9db306f19a96d5d42040bddf52266ace8db88c5a7bc";
 const VOICE_ID = "UR972wNGq3zluze0LoIp";
 
 let userName = "";
